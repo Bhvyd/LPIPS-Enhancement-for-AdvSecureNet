@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "advsecurenet"
+version = "0.2.3"
+description = "AdvSecureNet | Adversarial Secure Networks | Machine Learning Security"
+readme = "advsecurenet-main/README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Melih Catal", email = "melihcatal@gmail.com" }]
+license = { file = "advsecurenet-main/LICENSE" }
+dependencies = [
+    "click",
+    "torch",
+    "torchvision",
+    "colored",
+    "tqdm",
+    "PyYAML",
+    "opencv-python",
+    "ruamel.yaml",
+    "matplotlib",
+    "scikit-image",
+    "einops",
+    "filetype",
+    "requests",
+]
+
+[project.urls]
+Homepage = "https://github.com/melihcatal/advsecurenet"
+
+[project.scripts]
+advsecurenet = "cli.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["advsecurenet-main"]
+
+[tool.setuptools.package-data]
+"*" = ["*.yml", "**/*.yml"]

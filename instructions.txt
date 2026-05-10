@@ -1,0 +1,39 @@
+pip install -e .
+pip install lpips
+advsecurenet attack fgsm -c ./fgsm.yml
+visual output can be seen in the attack folder in root directory
+
+
+
+
+enhancement -
+pip install lpips
+cd to project root (folder that contains test_lpips.py)
+python test_lpips.py
+Expected console lines (numbers depend on seed / batch / GPU):
+Epsilon 0.01 -> LPIPS score: ...
+Epsilon 0.05 -> LPIPS score: ...
+Epsilon 0.10 -> LPIPS score: ...
+Epsilon 0.30 -> LPIPS score: ...
+Optional: python test_lpips.py --batch-size 64 --device cuda --lpips-net vgg
+
+3 new files were added to the base, first 2 are in "\advsecurenet-main\advsecurenet\metrics\similarity", called __init__.py and lpips_similarity.py (has 100+ line of code).
+the file which we use to run lpip is in the root called test_lpips.py. Main file is lpips_similarity.py of the enhancement.
+
+
+
+ 
+if yml file doesn't exist then run these 2 commands
+
+advsecurenet utils configs get -c fgsm_attack_config.yml -o ./fgsm.yml --save
+
+
+
+
+
+
+
+
+
+
+
